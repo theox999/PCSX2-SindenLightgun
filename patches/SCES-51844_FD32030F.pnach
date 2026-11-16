@@ -1,0 +1,24 @@
+gametitle=Time Crisis 3 (Europe, Australia) SCES-51844
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=16:9 single-player projection; original split-screen projection with a 16:9 display.
+// Apply the horizontal scale to the default and both active player descriptors.
+patch=1,EE,2035F4EC,extended,3F400000
+patch=1,EE,21F20B4C,extended,3F400000
+patch=1,EE,21F20BCC,extended,3F400000
+// Restore the original projection when both active viewport widths are 320.
+patch=1,EE,D1F20B40,extended,04000140
+patch=1,EE,D1F20BC0,extended,03000140
+patch=1,EE,2035F4EC,extended,3F800000
+patch=1,EE,21F20B4C,extended,3F800000
+patch=1,EE,21F20BCC,extended,3F800000
+
+// Normalize gameplay shot X using the same scale as the camera projection.
+patch=1,EE,0017BDE0,word,3C040036
+patch=1,EE,0017BDF4,word,C481F4EC
+patch=1,EE,0017BE04,word,4601A502
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,00126D88,word,24020001
+patch=1,EE,00126D94,word,AF828AF4

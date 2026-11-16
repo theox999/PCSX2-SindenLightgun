@@ -1,0 +1,38 @@
+{
+  "upstream": {
+    "repository": "https://github.com/PCSX2/pcsx2_patches",
+    "revision": "ba8ef4f42c353d8ee44d572f8111b10db54a3f0b",
+    "sourceUrl": "https://codeload.github.com/PCSX2/pcsx2_patches/zip/ba8ef4f42c353d8ee44d572f8111b10db54a3f0b",
+    "sha256": "0671913b2753e19eee6d23f4f30ec3f2077fdb90bc975c7744cdea3d64c5b99c",
+    "patchCount": 4719
+  },
+  "overrides": [
+    "SCES-50300_30FABE51.pnach",
+    "SCES-50411_91510857.pnach",
+    "SCES-50889_4F4A4115.pnach",
+    "SCES-51844_FD32030F.pnach",
+    "SCKA-20002_FE12B657.pnach",
+    "SCKA-20015_A6993EA8.pnach",
+    "SCPS-56015_33B7B7A1.pnach",
+    "SLES-50285_08A1C938.pnach",
+    "SLES-50930_086DB720.pnach",
+    "SLES-51095_8E2021E8.pnach",
+    "SLES-51096_9E955113.pnach",
+    "SLES-51229_76A68274.pnach",
+    "SLES-51448_F79AF536.pnach",
+    "SLPM-62097_D5E8F99A.pnach",
+    "SLPM-62205_A1AA9D67.pnach",
+    "SLPM-65139_235A7FCD.pnach",
+    "SLPM-65245_301A78F2.pnach",
+    "SLPS-20122_396ED680.pnach",
+    "SLPS-20218_1B44E8D8.pnach",
+    "SLPS-25077_A4C84DE7.pnach",
+    "SLPS-25290_7281FD94.pnach",
+    "SLUS-20219_D5D560FF.pnach",
+    "SLUS-20221_7FBCDA34.pnach",
+    "SLUS-20485_3FBF0EA6.pnach",
+    "SLUS-20492_785B28DA.pnach",
+    "SLUS-20645_7290669C.pnach",
+    "SLUS-20669_FBB5290C.pnach"
+  ]
+}

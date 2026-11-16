@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>SindenLightgunHost</AssemblyName>
+    <RootNamespace>SindenLightgun</RootNamespace>
+    <ProjectGuid>{DA94113B-4901-4889-9905-12E9C925B406}</ProjectGuid>
+    <Platforms>x64</Platforms>
+    <Configurations>Debug;Release</Configurations>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="App.cs" />
+    <Compile Include="IntegratedHost.cs" />
+    <Compile Include="UiText.cs" />
+    <Compile Include="CameraCheckForm.cs" />
+    <Compile Include="SindenDevices.cs" />
+    <Compile Include="SindenDeviceAssignments.cs" />
+    <Compile Include="SindenHardware.cs" />
+    <Compile Include="CameraImage.cs" />
+    <Compile Include="CameraSession.cs" />
+    <Compile Include="TrackingFrameTrace.cs" />
+    <Compile Include="BorderTracker.cs" />
+    <Compile Include="GunInput.cs" />
+    <Compile Include="AimProfile.cs" />
+    <Compile Include="AimOffset.cs" />
+    <Compile Include="AimCalibration.cs" />
+    <Compile Include="SindenRawInput.cs" />
+    <Compile Include="LocalDiagnostics.cs" />
+    <Compile Include="PointerHeartbeat.cs" />
+    <Compile Include="CameraWorker.cs" />
+    <Compile Include="LensProjection.cs" />
+    <Compile Include="AimTracking.cs" />
+    <Compile Include="AimLatencyTrace.cs" />
+    <Compile Include="BorderTracking.cs" />
+    <Compile Include="CodedBorderPatternData.cs" />
+    <Compile Include="CodedBorderPattern.cs" />
+    <Compile Include="CodedBorderTracking.cs" />
+    <Compile Include="WhiteSegmentTracking.cs" />
+    <Compile Include="TwoEdgeTracking.cs" />
+    <Compile Include="PlaneMotionTracking.cs" />
+    <Compile Include="PlaneGeometry.cs" />
+    <Compile Include="ReferenceTracking.cs" />
+    <Compile Include="CameraGeometry.cs" />
+    <Compile Include="BridgePublisher.cs" />
+    <Compile Include="GameInputBridge.cs" />
+    <Compile Include="GameAimProcessing.cs" />
+    <Compile Include="GameCalibrationTarget.cs" />
+    <Compile Include="CameraCheckSession.cs" />
+    <Compile Include="GameDisplay.cs" />
+    <Compile Include="InputUpdateQueue.cs" />
+    <Compile Include="ButtonBindings.cs" />
+    <ProjectReference Include="native\SindenLightgun.Native.vcxproj">
+      <Project>{A02A7122-6BE0-42F3-B9EA-FCC46820349D}</Project>
+      <Name>LightgunBridge.Native</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.14" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.14" />
+  </ItemGroup>
+  <Target Name="CopyNotices" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\THIRD-PARTY-NOTICES.md" DestinationFolder="$(TargetDir)" />
+  </Target>
+</Project>

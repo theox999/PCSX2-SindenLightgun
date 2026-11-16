@@ -1,0 +1,54 @@
+gametitle=Gun Survivor 4 - BioHazard - Heroes Never Die [NTSC-J] (SLPM-65245)
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=Little Giant
+description=16:9 projection, matching visibility bounds and shooting rays.
+// Original upstream projection and rendering-bound fixes.
+patch=1,EE,00108B74,word,3C013F40
+patch=1,EE,00108B78,word,44810000
+patch=1,EE,00108B80,word,4600C602
+patch=1,EE,0022EB08,word,3C0143D6
+
+// The main visibility frustum is built separately at 0016DC00. Its side
+// planes used +/-320 divided by the unscaled camera X field at s2+CC,
+// so they covered only the middle 75% of the widened image. Backgrounds
+// and objects near the screen edges could be rejected until the camera moved.
+// Expand only X after each far-corner ray has been normalized and scaled.
+// Expanding the pre-normalization +/-320 constants would shorten far Z.
+// Gain 428/320 = 1.3375 covers the 16:9 viewport with a one-pixel margin,
+// while preserving the original Y/Z corners, near/far planes and camera.
+// Prepare scratch vf6.x in the existing divider-wait NOPs. Relocate the
+// original SQC2 vf4,0(v1) into a NOP before the loop advances v1.
+patch=1,EE,0016DD2C,word,3C013FAB
+patch=1,EE,0016DD30,word,34213333
+patch=1,EE,0016DD34,word,48A13000
+patch=1,EE,0016DE04,word,4B062118
+patch=1,EE,0016DE0C,word,F8640000
+
+// Screen-to-world rays divide (screenX - 320) by the camera's horizontal
+// scale at 00259F4C. The projection above scales X by 0.75; use the same
+// denominator here, including both input paths and both bullet-spread paths.
+// Leave raw GunCon 2 coordinates, calibration, screen centre and Y unchanged.
+// f6 is unused in these routines. Replace the original X DIV with MUL and
+// move DIV into an existing NOP, before any consumer of the resulting X.
+// Input path 1: original DIV.S f1,f1,f3 at 00156A5C.
+patch=1,EE,00156A54,word,3C013F40
+patch=1,EE,00156A58,word,44813000
+patch=1,EE,00156A5C,word,460618C2
+patch=1,EE,00156A6C,word,46030843
+// Input path 2: original DIV.S f2,f2,f3 at 00156B5C.
+patch=1,EE,00156B54,word,3C013F40
+patch=1,EE,00156B58,word,44813000
+patch=1,EE,00156B5C,word,460618C2
+patch=1,EE,00156B6C,word,46031083
+// Bullet-spread path 1: original DIV.S f2,f2,f3 at 001572BC.
+patch=1,EE,001572B4,word,3C013F40
+patch=1,EE,001572B8,word,44813000
+patch=1,EE,001572BC,word,460618C2
+patch=1,EE,001572DC,word,46031083
+// Bullet-spread path 2: original DIV.S f20,f20,f2 at 00157504.
+patch=1,EE,001574FC,word,3C013F40
+patch=1,EE,00157500,word,44813000
+patch=1,EE,00157504,word,46061082
+patch=1,EE,00157510,word,4602A503

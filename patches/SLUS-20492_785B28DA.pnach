@@ -1,0 +1,52 @@
+gametitle=Ninja Assault (USA) SLUS-20492
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=16:9 projection with matching gun rays, cinematic masks and solid UI panels.
+// Use a 384-unit horizontal extent with the original vertical extent.
+patch=1,EE,00248D9C,word,3C0143C0
+// The clip matrix has an independent horizontal near-plane extent.
+// Expand 320 -> 428 (4/3 plus ~1 pixel margin); leave Y and near/far intact.
+patch=1,EE,00251E58,word,3C0143D6
+
+// Widen the cinematic masks horizontally to match the projection.
+patch=1,EE,005BA910,word,C3D8AAAB
+patch=1,EE,005BA91C,word,C3D8AAAB
+patch=1,EE,005BA928,word,43D8AAAB
+patch=1,EE,005BA934,word,43D8AAAB
+
+// Solid screen-space panels: X*4/3 - 106.666667, preserving Y and depth.
+// Original zero ELF alignment padding also holds a shared gun-ray helper.
+patch=1,EE,005D9420,word,3C01C2D5
+patch=1,EE,005D9424,word,34215555
+patch=1,EE,005D9428,word,44810000
+patch=1,EE,005D942C,word,3C013FAA
+patch=1,EE,005D9430,word,3421AAAB
+patch=1,EE,005D9434,word,44810800
+patch=1,EE,005D9438,word,46016302
+patch=1,EE,005D943C,word,46006300
+patch=1,EE,005D9440,word,46017382
+patch=1,EE,005D9444,word,46007380
+patch=1,EE,005D9448,word,27BDFF50
+patch=1,EE,005D944C,word,0805E544
+patch=1,EE,005D9450,word,7FBF0050
+patch=1,EE,00179508,word,08176508
+patch=1,EE,0017950C,word,00000000
+// Both gun-ray builders use an unscaled FOV. Expand centred X by 4/3
+// before normalization and camera rotation. Preserve Y, Z and calibration.
+// JAL/JR returns to each caller; its original RA is already saved on the stack.
+patch=1,EE,0011CE24,word,0C176515
+patch=1,EE,0011CE28,word,00000000
+patch=1,EE,001D1984,word,0C176515
+patch=1,EE,001D1988,word,00000000
+patch=1,EE,005D9454,word,3C01005E
+patch=1,EE,005D9458,word,C421946C
+patch=1,EE,005D945C,word,46010002
+patch=1,EE,005D9460,word,E6200024
+patch=1,EE,005D9464,word,03E00008
+patch=1,EE,005D9468,word,C620001C
+patch=1,EE,005D946C,word,3FAAAAAB
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,0011EB10,word,24030001
+patch=1,EE,0011EB14,word,AC43E6E8

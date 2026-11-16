@@ -1,0 +1,38 @@
+gametitle=Resident Evil - Dead Aim SLUS_206.69
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=Shared 16:9 camera and shooting scale with original visibility depth.
+// The upstream 640 -> 480 camera-field patch already keeps projection and
+// all four shooting-ray paths on the same horizontal scale. Do not add
+// the Japanese inverse-ray multiplier here (that would compensate twice).
+// Prepare f0=1 only after f2 is initialized to 640. Move the original
+// independent GP load earlier; the upstream f2/f2 at entry used caller state.
+patch=1,EE,00232C30,word,3C1943F0
+patch=1,EE,00232C34,word,C78395D8
+patch=1,EE,00232C48,word,46021003
+patch=1,EE,00232C64,word,AC99000C
+
+// Visibility frustum at 0022FCB4: the shared 640 -> 480 camera widens
+// the view, but normalizing its wider corner rays shortens the far plane.
+// Normalize the original 4:3 corner first (240/480 == 320/640), then
+// expand X only by 428/320. Preserve the original far Z and cover the
+// full viewport with a one-pixel margin; do not rescale shooting rays.
+patch=1,EE,0022FD80,word,3C01C370
+patch=1,EE,0022FDA4,word,3C014370
+patch=1,EE,0022FDE0,word,3C013FAB
+patch=1,EE,0022FDE4,word,34213333
+patch=1,EE,0022FDE8,word,48A13000
+patch=1,EE,0022FEB8,word,4B062118
+patch=1,EE,0022FEC0,word,F8640000
+
+
+
+[No-Interlacing]
+description=Attempts to disable interlaced offset rendering.
+gsinterlacemode=1
+patch=1,EE,2028A268,extended,00000050
+patch=1,EE,2028A274,extended,000001E0
+patch=1,EE,2028A284,extended,00000000
+
+
