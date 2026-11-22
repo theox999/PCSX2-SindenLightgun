@@ -1,0 +1,58 @@
+gametitle=Virtua Cop Re-Birth (Japan) SLPM-62205
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=Bigdemon
+description=16:9 projection, matching visibility and hit tests, shooting rays and Japanese horizontal bounds.
+// PAL 00112534 -> JP 001124AC. Original: 3C013F80 (1.0).
+patch=1,EE,001124AC,word,3C013F40
+// The separate clip projection must use the same X ratio as the GS projection.
+// f13 survives the VU-only matrix helpers. Reuse a NOP; Y/Z/W stay unchanged.
+patch=1,EE,00112840,word,460D0842
+// PAL +/-306 bounds are +/-370 in the Japanese executable. Preserve that
+// regional difference: use +/-493.33334, rather than copying PAL +/-408.
+// Each original LUI/MTC1/NOP becomes LUI/ORI/MTC1; no live instruction is lost.
+patch=1,EE,0011BAA4,word,3C01C3F6
+patch=1,EE,0011BAA8,word,3421AAAB
+patch=1,EE,0011BAAC,word,44810000
+patch=1,EE,0011BAC0,word,3C0143F6
+patch=1,EE,0011BAC4,word,3421AAAB
+patch=1,EE,0011BAC8,word,44810000
+
+// The bullet-ray builder at 00137368 divides X and Y by the unscaled
+// focal length at 0022A728. Projection has a separate 0.75 X multiplier.
+// Keep DIV.S f13,f20,f12 (Y) and scale only the horizontal denominator.
+// f0 is unused here; all three inserted instructions replace NOPs.
+patch=1,EE,001373B8,word,3C013F40
+patch=1,EE,001373BC,word,44810000
+patch=1,EE,001373C4,word,46006002
+patch=1,EE,001373CC,word,4600AB03
+
+// The screen-space sphere hit test is independent of the bullet-ray builder.
+// Scale its projected centre and radius in X by 0.75. Scale the Y-distance
+// weight by 0.75 squared, preserving the original world-space hit region.
+// Helpers occupy 48 original zero alignment bytes after .eh_frame, before
+// .rodata; no game data, functions, stack slots or controller inputs are moved.
+// Tail calls preserve both original JAL delay slots and the caller's saved RA.
+patch=1,EE,0011B774,word,0C0E7474
+patch=1,EE,0011B784,word,0C0E747B
+patch=1,EE,0011B7EC,word,3C013FCD
+patch=1,EE,0011B7F0,word,3421B6DC
+patch=1,EE,0039D1D0,word,3C013F40
+patch=1,EE,0039D1D4,word,44810800
+patch=1,EE,0039D1D8,word,4601A502
+patch=1,EE,0039D1DC,word,4600A306
+patch=1,EE,0039D1E0,word,4600A346
+patch=1,EE,0039D1E4,word,0805D97A
+patch=1,EE,0039D1E8,word,00000000
+patch=1,EE,0039D1EC,word,3C013F40
+patch=1,EE,0039D1F0,word,44810800
+patch=1,EE,0039D1F4,word,46016B42
+patch=1,EE,0039D1F8,word,0805D97A
+patch=1,EE,0039D1FC,word,00000000
+
+[No-Interlacing]
+description=Attempts to disable interlaced offset rendering.
+gsinterlacemode=1
+// Preserve the existing upstream option.
+patch=1,EE,0010577C,word,30840000

@@ -1,0 +1,39 @@
+gametitle=Time Crisis 2 SLUS_202.19
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=16:9 single-player projection; original split-screen projection with a 16:9 display.
+// Apply the horizontal scale to the default and both active player descriptors.
+patch=1,EE,203CD7FC,extended,3F400000
+patch=1,EE,203CD87C,extended,3F400000
+patch=1,EE,203CD8FC,extended,3F400000
+// Restore the original projection when bit 1 of the split-screen mode flag is set.
+patch=1,EE,D06438A0,extended,03500002
+patch=1,EE,203CD7FC,extended,3F800000
+patch=1,EE,203CD87C,extended,3F800000
+patch=1,EE,203CD8FC,extended,3F800000
+
+// Normalize gameplay shot X with the same scale as the camera projection.
+// Reuse a0 for the vertical minimum already loaded before the horizontal calculation.
+patch=1,EE,001B84AC,word,3C02003D // lui v0, 0x3d
+patch=1,EE,001B84B0,word,C443D7FC // lwc1 f3, -0x2804(v0)
+patch=1,EE,001B84B4,word,46030842 // mul.s f1, f1, f3
+patch=1,EE,001B84B8,word,46010003 // div.s f0, f0, f1
+patch=1,EE,001B84BC,word,E6000008 // swc1 f0, 8(s0)
+patch=1,EE,001B84C4,word,00831021 // addu v0, a0, v1
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,00211C34,word,AF83E488
+
+[Sound Fix for FMV Scenes]
+author=kozarovv
+description=Sound fix for stuttering glitchy audio during FMV/cut-scenes
+patch=1,EE,00154954,word,10000009
+//Fix code was posted at PCSX2 wiki. Additional info given was "Skip 1200000 cycles loop - fix audio."
+
+[No GunCon Flash]
+author=Souzooka
+description=Removes flash effect when using the GunCon2 Controller
+
+patch=0,EE,20120328,extended,03E00008 // jr ra  // Stub guncon2 flash function
+patch=0,EE,2012032C,extended,00000000 // nop

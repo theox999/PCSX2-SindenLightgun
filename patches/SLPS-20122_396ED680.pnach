@@ -1,0 +1,29 @@
+gametitle=Time Crisis 2 (Japan) SLPS-20122
+
+[Widescreen 16:9]
+description=16:9 single-player projection; original split-screen projection with a 16:9 display.
+// US 003CD7FC -> JP 003BFFBC. The surrounding 128 bytes match.
+// Default and active player descriptors use the widescreen horizontal scale.
+// Keep the vertical scales untouched. Split-screen mode (0062FC20 bit 1)
+// restores both players to their original horizontal scale, without changing display aspect.
+gsaspectratio=16:9
+patch=1,EE,203BFFBC,extended,3F400000
+patch=1,EE,203C003C,extended,3F400000
+patch=1,EE,203C00BC,extended,3F400000
+// Native PNACH bit test: skip the following three writes when split-screen is inactive.
+patch=1,EE,D062FC20,extended,03500002
+patch=1,EE,203BFFBC,extended,3F800000
+patch=1,EE,203C003C,extended,3F800000
+patch=1,EE,203C00BC,extended,3F800000
+
+// Normalize gameplay shot X with the same scale as the camera projection.
+// Reuse a0 for the vertical minimum already loaded before the horizontal calculation.
+patch=1,EE,001B7D84,word,3C02003C // lui v0, 0x3c
+patch=1,EE,001B7D88,word,C443FFBC // lwc1 f3, -0x44(v0)
+patch=1,EE,001B7D8C,word,46030842 // mul.s f1, f1, f3
+patch=1,EE,001B7D90,word,46010003 // div.s f0, f0, f1
+patch=1,EE,001B7D94,word,E6000008 // swc1 f0, 8(s0)
+patch=1,EE,001B7D9C,word,00831021 // addu v0, a0, v1
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,0021006C,word,AF83E488

@@ -1,0 +1,28 @@
+gametitle=Police 24/7 (E)(SLES-50285)
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=Arapapa
+
+//Widescreen hack 16:9
+
+patch=1,EE,001cef84,word,3c043fcd //3c043fd3
+
+// Match the shot ray to the widescreen projection, including both screen edges.
+// The original horizontal and vertical focal lengths are 402.0.
+// The existing X-FOV patch scales projection by 0.760416667 (not exactly 0.75).
+// Scale only the horizontal focal length: 402 * 0.760416667 = 305.6875.
+// Reuse the adjacent NOP to finish the constant; retain the vertical focal,
+// physical screen bounds, calibration and off-screen/reload coordinates.
+patch=1,EE,00184DE4,word,3C024398 // was 3C0243C9
+patch=1,EE,00184E08,word,3442D800 // was 00000000
+
+// Independent world-to-screen paths must use the same horizontal scale.
+// Keep their screen bounds and Y/depth calculations intact; scale positions
+// before the visibility test so newly visible edge points remain in range.
+patch=1,EE,0014ADBC,word,3C024342 // 256 * 0.760416667 = 194.666672
+patch=1,EE,0014ADC0,word,3442AAAB
+patch=1,EE,0014ADC4,word,44820800 // move mtc1 into the original NOP
+patch=1,EE,0014B0C0,word,3C024342 // 256 * 0.760416667 = 194.666672
+patch=1,EE,0014B0C4,word,3442AAAB
+patch=1,EE,0014B0C8,word,44820800 // move mtc1 into the original NOP

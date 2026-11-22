@@ -1,0 +1,25 @@
+gametitle=Time Crisis 2 (Europe) SCES-50300
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=16:9 single-player projection; original split-screen projection with a 16:9 display.
+// Apply the horizontal scale to the default and both active player descriptors.
+patch=1,EE,2040806C,extended,3F400000
+patch=1,EE,204080EC,extended,3F400000
+patch=1,EE,2040816C,extended,3F400000
+// Restore the original projection when bit 1 of the split-screen mode flag is set.
+patch=1,EE,D06617E0,extended,03500002
+patch=1,EE,2040806C,extended,3F800000
+patch=1,EE,204080EC,extended,3F800000
+patch=1,EE,2040816C,extended,3F800000
+
+// Normalize gameplay shot X using the same scale as the camera projection.
+patch=1,EE,001BB314,word,3C020041
+patch=1,EE,001BB318,word,C443806C
+patch=1,EE,001BB31C,word,46030842
+patch=1,EE,001BB320,word,46010003
+patch=1,EE,001BB324,word,E6000008
+patch=1,EE,001BB32C,word,00831021
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,00216844,word,AF83EB08
