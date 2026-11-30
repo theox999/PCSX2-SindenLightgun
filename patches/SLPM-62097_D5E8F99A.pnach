@@ -1,0 +1,38 @@
+gametitle=The Keisatsukan - Shinjuku Cop 24 Hours (J)(SLPM-62097)
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=Arapapa
+
+//Widescreen hack 16:9
+
+//X-Fov
+patch=1,EE,001cf974,word,3c043fcd //3c043fd3
+
+// Match the shot ray to the widescreen projection, including both screen edges.
+// The original horizontal and vertical focal lengths are 402.0.
+// The existing X-FOV patch scales projection by 0.760416667 (not exactly 0.75).
+// Scale only the horizontal focal length: 402 * 0.760416667 = 305.6875.
+// Reuse the adjacent NOP to finish the constant; retain the vertical focal,
+// physical screen bounds, calibration and off-screen/reload coordinates.
+patch=1,EE,001856E4,word,3C024398 // was 3C0243C9
+patch=1,EE,00185708,word,3442D800 // was 00000000
+
+// Independent world-to-screen paths must use the same horizontal scale.
+// Keep their screen bounds and Y/depth calculations intact; scale positions
+// before the visibility test so newly visible edge points remain in range.
+patch=1,EE,0014B61C,word,3C024342 // 256 * 0.760416667 = 194.666672
+patch=1,EE,0014B620,word,3442AAAB
+patch=1,EE,0014B624,word,44820800 // move mtc1 into the original NOP
+patch=1,EE,0014B920,word,3C024342 // 256 * 0.760416667 = 194.666672
+patch=1,EE,0014B924,word,3442AAAB
+patch=1,EE,0014B928,word,44820800 // move mtc1 into the original NOP
+
+// Inset the calibration target by 28 pixels per side at 16:9.
+// Write each packed XY position together, leaving Y, UV and aim intact.
+patch=1,EE,001C86B8,word,3C02FF90
+patch=1,EE,001C86C4,word,3442FFAC
+patch=1,EE,001C86C8,word,AC820000
+patch=1,EE,001C86D4,word,3C020072
+patch=1,EE,001C86DC,word,34420056
+patch=1,EE,001C86E0,word,AFA200D8

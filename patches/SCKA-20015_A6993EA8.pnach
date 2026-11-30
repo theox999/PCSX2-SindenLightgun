@@ -1,0 +1,37 @@
+gametitle=Time Crisis 3 (Korea) SCKA-20015
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=16:9 single-player projection; original split-screen projection with a 16:9 display.
+// Original Korean widescreen scale by Arapapa.
+// Apply the horizontal scale to the default and both active player descriptors.
+patch=1,EE,20339B4C,extended,3F400000
+patch=1,EE,21EAC04C,extended,3F400000
+patch=1,EE,21EAC0CC,extended,3F400000
+// Restore the original projection when both active viewport widths are 320.
+patch=1,EE,D1EAC040,extended,04000140
+patch=1,EE,D1EAC0C0,extended,03000140
+patch=1,EE,20339B4C,extended,3F800000
+patch=1,EE,21EAC04C,extended,3F800000
+patch=1,EE,21EAC0CC,extended,3F800000
+
+// Normalize gameplay shot X using the same scale as the camera projection.
+patch=1,EE,001776E0,word,3C040034
+patch=1,EE,001776F4,word,C4819B4C
+patch=1,EE,00177704,word,4601A502
+
+// Preserve the GunCon 2 calibration targets and aim marker proportions at 16:9.
+// Shrink each screen-space sprite horizontally about its original centre.
+// Only the sprite bounds change; the calibration sample points stay fixed.
+patch=1,EE,0030FC30,word,0000116A
+patch=1,EE,0030FC38,word,00001686
+patch=1,EE,0030FC40,word,000002BA
+patch=1,EE,0030FC48,word,000007D6
+patch=1,EE,0030FC50,word,0000134A
+patch=1,EE,0030FC58,word,000014A6
+patch=1,EE,0030FC60,word,0000134A
+patch=1,EE,0030FC68,word,000014A6
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,001256FC,word,24020001
+patch=1,EE,00125708,word,AF828B6C

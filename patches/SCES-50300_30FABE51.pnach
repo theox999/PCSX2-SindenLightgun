@@ -1,0 +1,86 @@
+gametitle=Time Crisis 2 (Europe) SCES-50300
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=16:9 single-player projection; original split-screen projection with a 16:9 display.
+// Apply the horizontal scale to the default and both active player descriptors.
+patch=1,EE,2040806C,extended,3F400000
+patch=1,EE,204080EC,extended,3F400000
+patch=1,EE,2040816C,extended,3F400000
+// Restore the original projection when bit 1 of the split-screen mode flag is set.
+patch=1,EE,D06617E0,extended,03500002
+patch=1,EE,2040806C,extended,3F800000
+patch=1,EE,204080EC,extended,3F800000
+patch=1,EE,2040816C,extended,3F800000
+
+// Undo the active horizontal projection for the shared 3D menu shot particles.
+// Copy the existing 8-byte-aligned data with ld/sd to make room in the prologue.
+patch=1,EE,001FC9CC,word,DCC30000
+patch=1,EE,001FC9D0,word,DCC40008
+patch=1,EE,001FC9D4,word,FFA30160
+patch=1,EE,001FC9D8,word,FFA40168
+patch=1,EE,001FC9DC,word,3C020041
+patch=1,EE,001FC9E0,word,C440806C
+patch=1,EE,001FC9E4,word,4600B583
+patch=1,EE,001FC9E8,word,00000000
+
+// Align the horizontal hitboxes of the ranking and bonus-mode name-entry grids.
+// Column centers are 140.75 + 51 * n; round the strict bounds outwards.
+patch=1,EE,D06617E0,extended,08400002
+patch=1,EE,201FF0B8,extended,24020033
+patch=1,EE,201FF0C0,extended,2484008D
+patch=1,EE,201FF0CC,extended,2485FFE7
+patch=1,EE,201FF0D0,extended,24840018
+patch=1,EE,202527A0,extended,24020033
+patch=1,EE,202527A8,extended,2484008D
+patch=1,EE,202527B4,extended,2485FFE7
+patch=1,EE,202527B8,extended,24840018
+
+// Restore the original name-entry hitboxes with the split-screen projection.
+patch=1,EE,D06617E0,extended,08500002
+patch=1,EE,201FF0B8,extended,24020044
+patch=1,EE,201FF0C0,extended,24840051
+patch=1,EE,201FF0CC,extended,2485FFE0
+patch=1,EE,201FF0D0,extended,24840020
+patch=1,EE,202527A0,extended,24020044
+patch=1,EE,202527A8,extended,24840051
+patch=1,EE,202527B4,extended,2485FFE0
+patch=1,EE,202527B8,extended,24840020
+
+// Normalize gameplay shot X using the same scale as the camera projection.
+patch=1,EE,001BB314,word,3C020041
+patch=1,EE,001BB318,word,C443806C
+patch=1,EE,001BB31C,word,46030842
+patch=1,EE,001BB320,word,46010003
+patch=1,EE,001BB324,word,E6000008
+patch=1,EE,001BB32C,word,00831021
+
+// The bonus modes keep a screen-space shot position for 2D effects and UI.
+// Undo the horizontal projection only when constructing their world-space rays.
+// The aligned camera translation fits in one lq/sq; the existing store sets W to 1.
+patch=1,EE,0025AB58,word,78830030
+patch=1,EE,0025AB5C,word,7FA30000
+patch=1,EE,0025AB60,word,3C030041
+patch=1,EE,0025AB6C,word,C600000C
+patch=1,EE,0025AB70,word,C461806C
+patch=1,EE,0025AB74,word,46010003
+patch=1,EE,0025AB7C,word,00000000
+
+patch=1,EE,0025AF30,word,78830030
+patch=1,EE,0025AF34,word,7FA30000
+patch=1,EE,0025AF38,word,3C030041
+patch=1,EE,0025AF44,word,C600000C
+patch=1,EE,0025AF48,word,C461806C
+patch=1,EE,0025AF4C,word,46010003
+patch=1,EE,0025AF54,word,00000000
+
+patch=1,EE,0025B460,word,78830030
+patch=1,EE,0025B464,word,7FA30000
+patch=1,EE,0025B468,word,3C030041
+patch=1,EE,0025B474,word,C600000C
+patch=1,EE,0025B478,word,C461806C
+patch=1,EE,0025B47C,word,46010003
+patch=1,EE,0025B484,word,00000000
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,00216844,word,AF83EB08

@@ -1,0 +1,62 @@
+gametitle=Dino Stalker (Germany) SLES-51096
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=nemesis2000, El_Patas, Bigdemon
+description=16:9 cameras and rendering bounds with matching bullet vectors.
+// All 26 main/stage/menu descriptors match the original 554/.8/.47 camera layout.
+// Include the third main descriptor (quarter-distance camera) as well.
+// Horizontal scale 0.8 -> 0.6; keep every vertical scale and camera depth unchanged.
+patch=1,EE,002B0344,word,3F199999
+patch=1,EE,002B0384,word,3F199999
+patch=1,EE,002B03C4,word,3F199999
+patch=1,EE,003E34D4,word,3F199999
+patch=1,EE,003E3514,word,3F199999
+patch=1,EE,003E3D74,word,3F199999
+patch=1,EE,003E3DB4,word,3F199999
+patch=1,EE,003E5034,word,3F199999
+patch=1,EE,003E5074,word,3F199999
+patch=1,EE,003E5504,word,3F199999
+patch=1,EE,003E5544,word,3F199999
+patch=1,EE,003E5A24,word,3F199999
+patch=1,EE,003E5A64,word,3F199999
+patch=1,EE,003E63B4,word,3F199999
+patch=1,EE,003E63F4,word,3F199999
+patch=1,EE,003E68E4,word,3F199999
+patch=1,EE,003E6924,word,3F199999
+patch=1,EE,003E6CB4,word,3F199999
+patch=1,EE,003E6CF4,word,3F199999
+patch=1,EE,003E72E4,word,3F199999
+patch=1,EE,003E7324,word,3F199999
+patch=1,EE,003ECAC4,word,3F199999
+patch=1,EE,00527E34,word,3F199999
+patch=1,EE,00603A54,word,3F199999
+patch=1,EE,00609DB4,word,3F199999
+patch=1,EE,00619A04,word,3F199999
+patch=1,EE,00626544,word,3F199999
+// Widen the two original 320-unit horizontal rendering bounds.
+patch=1,EE,0012D4FC,word,3C0143D6
+patch=1,EE,00117740,word,3C0143D6
+// gsGunSetBulletVector at 00135608: X gain at gp-7A68, gp=0067C470.
+// 1.2514300346 * 4/3 = 1.6685733795. Preserve the adjacent Y gain and raw inputs.
+patch=1,EE,00674A08,word,3FD593D0
+
+// Preserve the gun-adjustment target and confirmation ring proportions at 16:9.
+// Use 3/8 of the original texture width as each horizontal half-extent.
+// Keep the texture coordinates, Y extent and calibration sample points intact.
+patch=1,EE,0023DA88,word,00023040
+patch=1,EE,0023DA90,word,000210C2
+patch=1,EE,0023DAD8,word,00023040
+patch=1,EE,0023DAE0,word,000210C2
+patch=1,EE,0023DB88,word,00023040
+patch=1,EE,0023DB90,word,000210C2
+patch=1,EE,0023DBD8,word,00023040
+patch=1,EE,0023DBE0,word,000210C2
+patch=1,EE,0023E088,word,00023040
+patch=1,EE,0023E090,word,000210C2
+patch=1,EE,0023E0D8,word,00023040
+patch=1,EE,0023E0E0,word,000210C2
+patch=1,EE,0023E1C4,word,00023040
+patch=1,EE,0023E1CC,word,000210C2
+patch=1,EE,0023E214,word,00023040
+patch=1,EE,0023E21C,word,000210C2

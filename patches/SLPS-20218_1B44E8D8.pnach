@@ -1,0 +1,76 @@
+gametitle=Ninja Assault (Japan) SLPS-20218
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=16:9 projection with matching gun rays, cinematic masks and solid UI panels.
+// Japanese screen setup: horizontal extent 512 -> 384; vertical extent 448 unchanged.
+// The PAL widescreen patch changes the corresponding setup at 0024F94C.
+// Reference: https://forums.pcsx2.net/Thread-PCSX2-Widescreen-Game-Patches?pid=437844
+patch=1,EE,00244F2C,word,3C0143C0
+// The clip matrix has an independent horizontal near-plane extent.
+// Expand 320 -> 428 (4/3 plus ~1 pixel margin); leave Y and near/far intact.
+patch=1,EE,0024DFE8,word,3C0143D6
+
+// The cinematic masks use their own screen-plane vertices.
+// Widen X only (325 * 4/3); preserve mask height, depth, subtitles and world FOV.
+patch=1,EE,005B4300,word,C3D8AAAB
+patch=1,EE,005B430C,word,C3D8AAAB
+patch=1,EE,005B4318,word,43D8AAAB
+patch=1,EE,005B4324,word,43D8AAAB
+
+// Solid screen-space panels: X*4/3 - 106.666667, preserving Y and depth.
+// Original zero ELF alignment padding also holds a shared gun-ray helper.
+patch=1,EE,002668B0,word,3C01C2D5
+patch=1,EE,002668B4,word,34215555
+patch=1,EE,002668B8,word,44810000
+patch=1,EE,002668BC,word,3C013FAA
+patch=1,EE,002668C0,word,3421AAAB
+patch=1,EE,002668C4,word,44810800
+patch=1,EE,002668C8,word,46016302
+patch=1,EE,002668CC,word,46006300
+patch=1,EE,002668D0,word,46017382
+patch=1,EE,002668D4,word,46007380
+patch=1,EE,002668D8,word,27BDFF50
+patch=1,EE,002668DC,word,0805D98C
+patch=1,EE,002668E0,word,7FBF0050
+patch=1,EE,00176628,word,08099A2C
+patch=1,EE,0017662C,word,00000000
+// Both gun-ray builders use an unscaled FOV. Expand centred X by 4/3
+// before normalization and camera rotation. Preserve Y, Z and calibration.
+// JAL/JR returns to each caller; its original RA is already saved on the stack.
+patch=1,EE,0011B89C,word,0C099A39
+patch=1,EE,0011B8A0,word,00000000
+patch=1,EE,001CDE04,word,0C099A39
+patch=1,EE,001CDE08,word,00000000
+patch=1,EE,002668E4,word,3C010026
+patch=1,EE,002668E8,word,C42168FC
+patch=1,EE,002668EC,word,46010002
+patch=1,EE,002668F0,word,E6200024
+patch=1,EE,002668F4,word,03E00008
+patch=1,EE,002668F8,word,C620001C
+patch=1,EE,002668FC,word,3FAAAAAB
+
+// Preserve the GunCon 2 calibration target and cursor proportions at 16:9.
+// Sprite X scale is f17; keep Y in f18 and alpha in f19 at 1.0.
+// Reduce the X offsets of the two target guide lines about the same centre.
+patch=1,EE,0011E878,word,3C013F40
+patch=1,EE,0011E880,word,46006C85
+patch=1,EE,0011E884,word,460094C6
+patch=1,EE,0011E89C,word,2632FFE8
+patch=1,EE,0011E8A4,word,26310018
+patch=1,EE,0011E994,word,3C013F40
+patch=1,EE,0011E99C,word,46006C85
+patch=1,EE,0011E9A0,word,460094C6
+patch=1,EE,0011EA1C,word,3C013F40
+patch=1,EE,0011EA24,word,46006C85
+patch=1,EE,0011EA28,word,460094C6
+patch=1,EE,0011EAE4,word,3C013F40
+patch=1,EE,0011EAEC,word,46006C85
+patch=1,EE,0011EAF0,word,460094C6
+patch=1,EE,0011EB68,word,3C013F40
+patch=1,EE,0011EB70,word,46006C85
+patch=1,EE,0011EB74,word,460094C6
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,0011D588,word,24030001
+patch=1,EE,0011D58C,word,AC4381D8

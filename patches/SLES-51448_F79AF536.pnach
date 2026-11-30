@@ -1,0 +1,72 @@
+gametitle=Resident Evil - Dead Aim (PAL-M5) (SLES-51448)
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=ElHecht
+description=Shared 16:9 camera and shooting scale with original visibility depth.
+
+// 16:9
+// The upstream 640 -> 480 camera-field patch already keeps projection and
+// all four shooting-ray paths on the same horizontal scale. Do not add
+// the Japanese inverse-ray multiplier here (that would compensate twice).
+// Prepare f0=1 only after f2 is initialized to 640. Move the original
+// independent GP load earlier; the upstream f2/f2 at entry used caller state.
+patch=1,EE,00233368,word,3C1943F0
+patch=1,EE,0023336C,word,C78395DC
+patch=1,EE,00233380,word,46021003
+patch=1,EE,0023339C,word,AC99000C
+
+// Visibility frustum at 002303A4: retain original far Z while widening X.
+// 240/480 restores the original 320/640 corner before normalization.
+// Apply 428/320 to X after normalization for a one-pixel viewport margin.
+// Camera projection and shooting continue to share the 480-unit field.
+patch=1,EE,00230470,word,3C01C370
+patch=1,EE,00230494,word,3C014370
+patch=1,EE,002304D0,word,3C013FAB
+patch=1,EE,002304D4,word,34213333
+patch=1,EE,002304D8,word,48A13000
+patch=1,EE,002305A8,word,4B062118
+patch=1,EE,002305B0,word,F8640000
+
+
+// Ammo Cheat
+// patch=1,EE,20252b68,extended,0000000F // 0000000F Ammo#1
+// patch=1,EE,202deadc,extended,0000000F // 0000000F Ammo#2
+
+// Preserve the GunCon 2 calibration target proportions at 16:9.
+// The helper matches only the target sprite caller. Inset both X edges
+// by one eighth of the original width while preserving Y and the centre.
+// Use ELF alignment padding; tail-call the original sprite renderer.
+patch=1,EE,00148488,word,0C093328
+patch=1,EE,0024CCA0,word,8FA200B8
+patch=1,EE,0024CCA4,word,3C030014
+patch=1,EE,0024CCA8,word,3463FE2C
+patch=1,EE,0024CCAC,word,14430006
+patch=1,EE,0024CCB0,word,8FA20008
+patch=1,EE,0024CCB4,word,000218C2
+patch=1,EE,0024CCB8,word,00431023
+patch=1,EE,0024CCBC,word,00431023
+patch=1,EE,0024CCC0,word,00C33021
+patch=1,EE,0024CCC4,word,AFA20008
+patch=1,EE,0024CCC8,word,08058492
+patch=1,EE,0024CCCC,word,00000000
+
+// Recenter the Adjust Screen circle and arrows at 16:9.
+// Match only their callers, including all arrow highlight states.
+// Scale sprite X and width by 0.75 around the original circle centre.
+patch=1,EE,001C0520,word,0C093334
+patch=1,EE,0024CCD0,word,8FA30098
+patch=1,EE,0024CCD4,word,007F1823
+patch=1,EE,0024CCD8,word,24632488
+patch=1,EE,0024CCDC,word,2C630339
+patch=1,EE,0024CCE0,word,1060FFF9
+patch=1,EE,0024CCE4,word,8FA20008
+patch=1,EE,0024CCE8,word,080BF09C
+patch=1,EE,0024CCEC,word,24C3FEBE
+patch=1,EE,002FC270,word,00031883
+patch=1,EE,002FC274,word,00C33023
+patch=1,EE,002FC278,word,000218C2
+patch=1,EE,002FC27C,word,00431023
+patch=1,EE,002FC280,word,00431023
+patch=1,EE,002FC284,word,08058492
+patch=1,EE,002FC288,word,AFA20008

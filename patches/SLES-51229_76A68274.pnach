@@ -1,0 +1,111 @@
+gametitle=Virtua Cop - Elite Edition (E)(SLES-51229)
+
+
+
+[Widescreen 16:9]
+
+gsaspectratio=16:9
+
+author=Bigdemon
+
+description=16:9 projection with matching visibility, hit tests and shooting rays.
+
+
+
+//X-Fov
+
+//803f013c 00a08144 20ee8424
+
+patch=1,EE,00112534,word,3c013f40//3c013f80
+
+
+
+//Render fix
+
+patch=1,EE,0011bbec,word,3c01c3cc //3c01c399 left
+
+patch=1,EE,0011bc08,word,3c0143cc //3c014399 right
+
+
+
+
+// Bullet-ray builder at 00137100: use focalLength*0.75 for X only.
+// Keep the original Y divide and f14 depth. f0 is scratch in this routine.
+patch=1,EE,00137150,word,3C013F40
+patch=1,EE,00137154,word,44810000
+patch=1,EE,0013715C,word,46006002
+patch=1,EE,00137164,word,4600AB03
+
+
+// Match the independent clip projection to the GS horizontal projection.
+patch=1,EE,001128C8,word,460D0842
+
+// Match screen-space sphere hit centres and horizontal radii to 16:9.
+// Keep vertical hit extent: Y-distance weight 2 -> 2 * 0.75 squared.
+// Helpers use 48 original zero alignment bytes after .eh_frame, before .rodata.
+// Tail calls preserve original JAL delay slots and the caller's saved RA.
+patch=1,EE,0011B8C4,word,0C0E7444
+patch=1,EE,0011B8D4,word,0C0E744B
+patch=1,EE,0011B94C,word,3C013F90
+patch=1,EE,0011B958,word,44811000
+patch=1,EE,0011B960,word,46020002
+patch=1,EE,0039D110,word,3C013F40
+patch=1,EE,0039D114,word,44810800
+patch=1,EE,0039D118,word,4601A502
+patch=1,EE,0039D11C,word,4600A306
+patch=1,EE,0039D120,word,4600A346
+patch=1,EE,0039D124,word,0805D916
+patch=1,EE,0039D128,word,00000000
+patch=1,EE,0039D12C,word,3C013F40
+patch=1,EE,0039D130,word,44810800
+patch=1,EE,0039D134,word,46016B42
+patch=1,EE,0039D138,word,0805D916
+patch=1,EE,0039D13C,word,00000000
+
+// Preserve the gun-adjustment target and cursor proportions at 16:9.
+// The four quadrants and centre dot use scale X=0.75 and Y=1.0.
+// Reposition their left edges around the original calibration points.
+// Store the scale table and cursor-renderer tail call in ELF alignment padding.
+patch=1,EE,0010D7E8,word,3C05003B
+patch=1,EE,0010D7FC,word,24A59EA0
+patch=1,EE,001FDD40,word,FFFFFF8F
+patch=1,EE,001FDD60,word,FFFFFF8F
+patch=1,EE,001FDD80,word,FFFFFFF0
+patch=1,EE,001FDDA0,word,FFFFFEA4
+patch=1,EE,001FDDC0,word,FFFFFEA4
+patch=1,EE,001FDDE0,word,FFFFFF05
+patch=1,EE,003A9EA4,word,003A9EE8
+patch=1,EE,003A9EAC,word,00000001
+patch=1,EE,003A9EB0,word,003A9EE8
+patch=1,EE,003A9EB8,word,00000002
+patch=1,EE,003A9EBC,word,003A9EE8
+patch=1,EE,003A9EC4,word,00000003
+patch=1,EE,003A9EC8,word,003A9EE8
+patch=1,EE,003A9ED0,word,00000004
+patch=1,EE,003A9ED4,word,003A9EE8
+patch=1,EE,003A9ED8,word,001FD488
+patch=1,EE,003A9EDC,word,0000FFFF
+patch=1,EE,003A9EE8,word,3F400000
+patch=1,EE,003A9EEC,word,3F800000
+patch=1,EE,0010D84C,word,2508FEEE
+patch=1,EE,0010D860,word,0C0EA7BC
+patch=1,EE,003A9EF0,word,3C06003B
+patch=1,EE,003A9EF4,word,08045270
+patch=1,EE,003A9EF8,word,24C69EE8
+
+[NTSC Mode]
+
+author=PeterDelta
+
+description=NTSC mode at start.
+
+patch=0,EE,001008A0,word,240500E0
+
+patch=0,EE,00114334,word,3C013F82
+
+patch=0,EE,00114700,word,3C013F82
+
+patch=0,EE,00114734,word,3C013F82
+
+patch=0,EE,00191700,word,14E3000D
+

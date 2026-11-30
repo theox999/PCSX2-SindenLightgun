@@ -1,0 +1,70 @@
+gametitle=Ninja Assault (Korea) SCPS-56015
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=16:9 projection with matching gun rays, cinematic masks and solid UI panels.
+// Use a 384-unit horizontal extent with the original vertical extent.
+patch=1,EE,00247E74,word,3C0143C0
+// The clip matrix has an independent horizontal near-plane extent.
+// Expand 320 -> 428 (4/3 plus ~1 pixel margin); leave Y and near/far intact.
+patch=1,EE,00250F30,word,3C0143D6
+
+// Widen the cinematic masks horizontally to match the projection.
+patch=1,EE,005BB220,word,C3D8AAAB
+patch=1,EE,005BB22C,word,C3D8AAAB
+patch=1,EE,005BB238,word,43D8AAAB
+patch=1,EE,005BB244,word,43D8AAAB
+
+// Solid screen-space panels: X*4/3 - 106.666667, preserving Y and depth.
+// Original zero ELF alignment padding also holds a shared gun-ray helper.
+patch=1,EE,002696A0,word,3C01C2D5
+patch=1,EE,002696A4,word,34215555
+patch=1,EE,002696A8,word,44810000
+patch=1,EE,002696AC,word,3C013FAA
+patch=1,EE,002696B0,word,3421AAAB
+patch=1,EE,002696B4,word,44810800
+patch=1,EE,002696B8,word,46016302
+patch=1,EE,002696BC,word,46006300
+patch=1,EE,002696C0,word,46017382
+patch=1,EE,002696C4,word,46007380
+patch=1,EE,002696C8,word,27BDFF50
+patch=1,EE,002696CC,word,0805E38A
+patch=1,EE,002696D0,word,7FBF0050
+patch=1,EE,00178E20,word,0809A5A8
+patch=1,EE,00178E24,word,00000000
+// Both gun-ray builders use an unscaled FOV. Expand centred X by 4/3
+// before normalization and camera rotation. Preserve Y, Z and calibration.
+// JAL/JR returns to each caller; its original RA is already saved on the stack.
+patch=1,EE,0011C0EC,word,0C09A5B5
+patch=1,EE,0011C0F0,word,00000000
+patch=1,EE,001D0BDC,word,0C09A5B5
+patch=1,EE,001D0BE0,word,00000000
+patch=1,EE,002696D4,word,3C010027
+patch=1,EE,002696D8,word,C42196EC
+patch=1,EE,002696DC,word,46010002
+patch=1,EE,002696E0,word,E6200024
+patch=1,EE,002696E4,word,03E00008
+patch=1,EE,002696E8,word,C620001C
+patch=1,EE,002696EC,word,3FAAAAAB
+
+// Preserve the GunCon 2 calibration target and cursor proportions at 16:9.
+// Sprite X scale is f17; keep Y in f18 and alpha in f19 at 1.0.
+patch=1,EE,0011F194,word,3C013F40
+patch=1,EE,0011F19C,word,46006C85
+patch=1,EE,0011F1A0,word,460094C6
+patch=1,EE,0011F254,word,3C013F40
+patch=1,EE,0011F25C,word,46006C85
+patch=1,EE,0011F260,word,460094C6
+patch=1,EE,0011F2DC,word,3C013F40
+patch=1,EE,0011F2E4,word,46006C85
+patch=1,EE,0011F2E8,word,460094C6
+patch=1,EE,0011F3A4,word,3C013F40
+patch=1,EE,0011F3AC,word,46006C85
+patch=1,EE,0011F3B0,word,460094C6
+patch=1,EE,0011F428,word,3C013F40
+patch=1,EE,0011F430,word,46006C85
+patch=1,EE,0011F434,word,460094C6
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,0011DE50,word,24030001
+patch=1,EE,0011DE54,word,AC43F7E8

@@ -1,0 +1,44 @@
+gametitle=Time Crisis 3 SLUS_206.45
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=16:9 single-player projection; original split-screen projection with a 16:9 display.
+// Apply the horizontal scale to the default and both active player descriptors.
+patch=1,EE,2033976C,extended,3F400000
+patch=1,EE,21EABF4C,extended,3F400000
+patch=1,EE,21EABFCC,extended,3F400000
+// Restore the original projection when both active viewport widths are 320.
+patch=1,EE,D1EABF40,extended,04000140
+patch=1,EE,D1EABFC0,extended,03000140
+patch=1,EE,2033976C,extended,3F800000
+patch=1,EE,21EABF4C,extended,3F800000
+patch=1,EE,21EABFCC,extended,3F800000
+
+// Normalize gameplay shot X using the same scale as the camera projection.
+// Split-screen uses 1.0; the off-screen checks still use the original coordinates.
+patch=1,EE,00177500,word,3C040034 // lui a0, 0x34
+patch=1,EE,00177514,word,C481976C // lwc1 f1, -0x6894(a0)
+patch=1,EE,00177524,word,4601A502 // mul.s f20, f20, f1
+
+// Preserve the GunCon 2 calibration targets and aim marker proportions at 16:9.
+// Shrink each screen-space sprite horizontally about its original centre.
+// Only the sprite bounds change; the calibration sample points stay fixed.
+patch=1,EE,0030F930,word,0000116A
+patch=1,EE,0030F938,word,00001686
+patch=1,EE,0030F940,word,000002BA
+patch=1,EE,0030F948,word,000007D6
+patch=1,EE,0030F950,word,0000134A
+patch=1,EE,0030F958,word,000014A6
+patch=1,EE,0030F960,word,0000134A
+patch=1,EE,0030F968,word,000014A6
+
+// Start the native GunCon 2 calibration in two-point mode.
+patch=1,EE,001256BC,word,24020001
+patch=1,EE,001256C8,word,AF828AEC
+
+[No GunCon Flash]
+author=Souzooka
+description=Removes flash effect when using the GunCon2 Controller
+
+patch=0,EE,201AC7F0,extended,03E00008 // jr ra  // Stub guncon2 flash function
+patch=0,EE,201AC7F4,extended,00000000 // nop

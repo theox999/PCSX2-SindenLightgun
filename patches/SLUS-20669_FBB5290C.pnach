@@ -1,0 +1,74 @@
+gametitle=Resident Evil - Dead Aim SLUS_206.69
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+description=Shared 16:9 camera and shooting scale with original visibility depth.
+// The upstream 640 -> 480 camera-field patch already keeps projection and
+// all four shooting-ray paths on the same horizontal scale. Do not add
+// the Japanese inverse-ray multiplier here (that would compensate twice).
+// Prepare f0=1 only after f2 is initialized to 640. Move the original
+// independent GP load earlier; the upstream f2/f2 at entry used caller state.
+patch=1,EE,00232C30,word,3C1943F0
+patch=1,EE,00232C34,word,C78395D8
+patch=1,EE,00232C48,word,46021003
+patch=1,EE,00232C64,word,AC99000C
+
+// Visibility frustum at 0022FCB4: the shared 640 -> 480 camera widens
+// the view, but normalizing its wider corner rays shortens the far plane.
+// Normalize the original 4:3 corner first (240/480 == 320/640), then
+// expand X only by 428/320. Preserve the original far Z and cover the
+// full viewport with a one-pixel margin; do not rescale shooting rays.
+patch=1,EE,0022FD80,word,3C01C370
+patch=1,EE,0022FDA4,word,3C014370
+patch=1,EE,0022FDE0,word,3C013FAB
+patch=1,EE,0022FDE4,word,34213333
+patch=1,EE,0022FDE8,word,48A13000
+patch=1,EE,0022FEB8,word,4B062118
+patch=1,EE,0022FEC0,word,F8640000
+
+// Preserve the GunCon 2 calibration target proportions at 16:9.
+// The helper matches only the target sprite caller. Inset both X edges
+// by one eighth of the original width while preserving Y and the centre.
+// Use ELF alignment padding; tail-call the original sprite renderer.
+patch=1,EE,00148488,word,0C09314C
+patch=1,EE,0024C530,word,8FA200B8
+patch=1,EE,0024C534,word,3C030014
+patch=1,EE,0024C538,word,3463FE2C
+patch=1,EE,0024C53C,word,14430006
+patch=1,EE,0024C540,word,8FA20008
+patch=1,EE,0024C544,word,000218C2
+patch=1,EE,0024C548,word,00431023
+patch=1,EE,0024C54C,word,00431023
+patch=1,EE,0024C550,word,00C33021
+patch=1,EE,0024C554,word,AFA20008
+patch=1,EE,0024C558,word,08058492
+patch=1,EE,0024C55C,word,00000000
+
+// Recenter the Adjust Screen circle and arrows at 16:9.
+// Match only their callers, including all arrow highlight states.
+// Scale sprite X and width by 0.75 around the original circle centre.
+patch=1,EE,001C013C,word,0C093158
+patch=1,EE,0024C560,word,8FA30098
+patch=1,EE,0024C564,word,007F1823
+patch=1,EE,0024C568,word,24632488
+patch=1,EE,0024C56C,word,2C630339
+patch=1,EE,0024C570,word,1060FFF9
+patch=1,EE,0024C574,word,8FA20008
+patch=1,EE,0024C578,word,08093160
+patch=1,EE,0024C57C,word,24C3FEBE
+patch=1,EE,0024C580,word,00031883
+patch=1,EE,0024C584,word,00C33023
+patch=1,EE,0024C588,word,000218C2
+patch=1,EE,0024C58C,word,00431023
+patch=1,EE,0024C590,word,00431023
+patch=1,EE,0024C594,word,08058492
+patch=1,EE,0024C598,word,AFA20008
+
+[No-Interlacing]
+description=Attempts to disable interlaced offset rendering.
+gsinterlacemode=1
+patch=1,EE,2028A268,extended,00000050
+patch=1,EE,2028A274,extended,000001E0
+patch=1,EE,2028A284,extended,00000000
+
+

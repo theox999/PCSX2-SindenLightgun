@@ -1,0 +1,54 @@
+gametitle=Gun Survivor 3 - Dino Crisis (Japan) SLPM-65139
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=nemesis2000, El_Patas, Bigdemon
+description=16:9 cameras and rendering bounds with matching bullet vectors.
+// All 26 main/stage/menu descriptors match the original 554/.8/.47 camera layout.
+// Include the third main descriptor (quarter-distance camera) as well.
+// Horizontal scale 0.8 -> 0.6; keep every vertical scale and camera depth unchanged.
+patch=1,EE,002A9DC4,word,3F199999
+patch=1,EE,002A9E04,word,3F199999
+patch=1,EE,002A9E44,word,3F199999
+patch=1,EE,003DCDC4,word,3F199999
+patch=1,EE,003DCE04,word,3F199999
+patch=1,EE,003DD664,word,3F199999
+patch=1,EE,003DD6A4,word,3F199999
+patch=1,EE,003DE924,word,3F199999
+patch=1,EE,003DE964,word,3F199999
+patch=1,EE,003DEDF4,word,3F199999
+patch=1,EE,003DEE34,word,3F199999
+patch=1,EE,003DF314,word,3F199999
+patch=1,EE,003DF354,word,3F199999
+patch=1,EE,003DFCA4,word,3F199999
+patch=1,EE,003DFCE4,word,3F199999
+patch=1,EE,003E01D4,word,3F199999
+patch=1,EE,003E0214,word,3F199999
+patch=1,EE,003E05A4,word,3F199999
+patch=1,EE,003E05E4,word,3F199999
+patch=1,EE,003E0BD4,word,3F199999
+patch=1,EE,003E0C14,word,3F199999
+patch=1,EE,003E63B4,word,3F199999
+patch=1,EE,00521274,word,3F199999
+patch=1,EE,005F8924,word,3F199999
+patch=1,EE,005FEC84,word,3F199999
+patch=1,EE,00608854,word,3F199999
+patch=1,EE,00615384,word,3F199999
+// Widen the two original 320-unit horizontal rendering bounds.
+patch=1,EE,0012CA2C,word,3C0143D6
+patch=1,EE,00117560,word,3C0143D6
+// gsGunSetBulletVector at 001348C0: X gain at gp-7A68, gp=0066B070.
+// 1.2514300346 * 4/3 = 1.6685733795. Preserve the adjacent Y gain and raw inputs.
+patch=1,EE,00663608,word,3FD593D0
+
+// Preserve the gun-adjustment target and confirmation ring proportions at 16:9.
+// Use 3/8 of the original texture width as each horizontal half-extent.
+// Keep the texture coordinates, Y extent and calibration sample points intact.
+patch=1,EE,00238068,word,00023040
+patch=1,EE,00238070,word,000210C2
+patch=1,EE,002380B8,word,00023040
+patch=1,EE,002380C0,word,000210C2
+patch=1,EE,002381A4,word,00023040
+patch=1,EE,002381AC,word,000210C2
+patch=1,EE,002381F4,word,00023040
+patch=1,EE,002381FC,word,000210C2
